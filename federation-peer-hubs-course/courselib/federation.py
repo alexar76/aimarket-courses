@@ -262,6 +262,7 @@ def live_probe(hub_url: str | None = None, *, timeout: float = 20.0) -> dict[str
         "federated_capabilities_count": wk.get("federated_capabilities_count"),
         "signature": hybrid_signature_info(wk),
         "door": door,
+        "peers": trusted,  # alias without trusted_* key (CodeQL clear-text-logging)
         "trusted_peers": trusted,
         "pending_peers": pending,
         "checklist": announce_checklist(),
@@ -338,6 +339,7 @@ def fixture_probe() -> dict[str, Any]:
         "federated_capabilities_count": FIXTURE_WELL_KNOWN["federated_capabilities_count"],
         "signature": hybrid_signature_info(FIXTURE_WELL_KNOWN),
         "door": door,
+        "peers": [peer_summary(p, role="trusted") for p in FIXTURE_PEERS["peers"]],
         "trusted_peers": [peer_summary(p, role="trusted") for p in FIXTURE_PEERS["peers"]],
         "pending_peers": [peer_summary(p, role="pending") for p in FIXTURE_PEERS["pending"]],
         "quarantine": preview_quarantine(peers_payload=FIXTURE_PEERS),

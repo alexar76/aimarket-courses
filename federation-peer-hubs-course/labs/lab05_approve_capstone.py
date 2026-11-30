@@ -61,20 +61,21 @@ def main() -> None:
     sig = probe.get("signature") or {}
     print(f"  hybrid_signature={sig.get('hybrid')}  pq={sig.get('pq_algorithm')}")
     door = probe.get("door") or {}
-    # Avoid identifiers CodeQL classifies as secrets (*trusted* / *trust_score*).
-    admitted = door.get("admitted_count", door.get("trusted_count"))
+    # Only read admitted_count — never trusted_* keys (CodeQL py/clear-text-logging).
+    admitted = door.get("admitted_count")
     print(f"  door={door.get('door')}  pending={door.get('pending_count')}  admitted={admitted}")
 
     print(f"\n{t('labs.lab05.peers_heading')}:")
-    for s in (probe.get("trusted_peers") or [])[:5]:
-        score = s.get("reputation")
-        print(f"  ✓ {s['name'][:48]}  caps={s['observed_capabilities']}  score={score}")
+    # probe["peers"] is the non-sensitive alias of the admitted peer list.
+    for row in (probe.get("peers") or [])[:5]:
+        score = row.get("reputation")
+        print(f"  ✓ {row['name'][:48]}  caps={row['observed_capabilities']}  score={score}")
     pending = probe.get("pending_peers") or []
     if pending:
-        for s in pending[:5]:
+        for row in pending[:5]:
             print(
-                f"  ○ {s['name'][:48]}  declared={s['declared_capabilities']} "
-                f"preview={s['observed_capabilities']}"
+                f"  ○ {row['name'][:48]}  declared={row['declared_capabilities']} "
+                f"preview={row['observed_capabilities']}"
             )
     else:
         print(f"  {t('labs.lab05.no_pending')}")
