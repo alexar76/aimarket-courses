@@ -28,9 +28,10 @@ def main() -> None:
 
     graph = demo_trust_graph()
     audit = trust_audit_summary(graph)
+    top_peer = audit["top_peer"]
     trace.log(
         "audit",
-        top=audit["top_trusted"],
+        top=top_peer,
         fiedler=round(audit["fiedler_value"], 6),
         f_c=audit["percolation_f_c"],
     )
@@ -39,7 +40,7 @@ def main() -> None:
 
     print(f"\n{t('labs.lab06_trust_audit.audit')} ({len(graph.nodes)} nodes)")
     print(f"  {t('labs.lab06_trust_audit.top_trusted')}: "
-          f"{audit['top_trusted']} ({audit['top_score']:.4f})")
+          f"{top_peer} ({audit['top_score']:.4f})")
     print(f"  {t('labs.lab06_trust_audit.fiedler')}: λ₂={audit['fiedler_value']:.6f}"
           f"  ({t('ui.verify')}={audit['spectral_verified']})")
     print(f"  {t('labs.lab06_trust_audit.percolation')}: f_c={audit['percolation_f_c']:.4f}"

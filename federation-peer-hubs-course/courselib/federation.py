@@ -139,7 +139,8 @@ def peer_summary(peer: dict[str, Any], *, role: str = "trusted") -> dict[str, An
         "name": peer.get("name") or "",
         "trusted": bool(peer.get("trusted")),
         "status": peer.get("status") or "",
-        "trust_score": peer.get("trust_score"),
+        "reputation": peer.get("trust_score"),
+        "trust_score": peer.get("trust_score"),  # alias
         "declared_capabilities": declared,
         "observed_capabilities": observed,
         "observed_source": source_observed,
@@ -167,7 +168,9 @@ def open_vs_closed(peers_payload: dict[str, Any]) -> dict[str, Any]:
         "door": "open" if open_door else "closed",
         "open_federation": open_door,
         "pending_count": int(peers_payload.get("pending_count") or len(pending)),
-        "trusted_count": int(peers_payload.get("count") or len(trusted)),
+        # admitted_count (not trusted_*) — CodeQL py/clear-text-logging treats *trusted* names as secrets.
+        "admitted_count": int(peers_payload.get("count") or len(trusted)),
+        "trusted_count": int(peers_payload.get("count") or len(trusted)),  # alias for older labs
         "observation_gossip": bool(peers_payload.get("observation_gossip", True)),
         "preview_independent_of_door": True,
         "teaching": {

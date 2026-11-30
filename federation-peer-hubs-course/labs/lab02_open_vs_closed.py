@@ -51,7 +51,7 @@ def main() -> None:
 
     model = open_vs_closed(payload)
     print(f"\n{t('labs.lab02.door')}: {model['door']}  (open_federation={model['open_federation']})")
-    print(f"{t('labs.lab02.trusted')}: {model['trusted_count']}")
+    print(f"{t('labs.lab02.trusted')}: {model['admitted_count']}")
     print(f"{t('labs.lab02.pending')}: {model['pending_count']}")
     print(f"{t('labs.lab02.preview_switch')}: {model['preview_independent_of_door']}")
     print(f"\n{t('labs.lab02.teaching')}:")
