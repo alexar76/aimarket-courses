@@ -57,9 +57,9 @@ def exercise_m4_declared_vs_observed() -> None:
     assert summary["observed_capabilities"] == 3
     assert summary["gap"] == 4
     assert summary["observed_source"] == "preview_table"
-    trusted = peer_summary(FIXTURE_PEERS["peers"][0], role="trusted")
-    assert trusted["observed_source"] == "indexed_catalogue"
-    assert trusted["observed_capabilities"] == 11
+    admitted = peer_summary(FIXTURE_PEERS["peers"][0], role="admitted")
+    assert admitted["observed_source"] == "indexed_catalogue"
+    assert admitted["observed_capabilities"] == 11
 
 
 def exercise_m5_announce_checklist() -> None:

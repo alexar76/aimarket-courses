@@ -47,6 +47,11 @@ def course_python() -> str:
 
 
 def main() -> int:
+    # Satellite publish under memory pressure can SIGKILL mid-pytest; allow ops to
+    # keep an existing coverage.svg and still mirror course source.
+    if os.environ.get("COURSES_SKIP_COVERAGE") == "1":
+        print("Skipping coverage aggregate (COURSES_SKIP_COVERAGE=1)", flush=True)
+        return 0
     python = course_python()
     print(f"Course test interpreter: {python}", flush=True)
     totals_covered = 0.0

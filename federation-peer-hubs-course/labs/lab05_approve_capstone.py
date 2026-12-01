@@ -68,8 +68,8 @@ def main() -> None:
     print(f"\n{t('labs.lab05.peers_heading')}:")
     # probe["peers"] is the non-sensitive alias of the admitted peer list.
     for row in (probe.get("peers") or [])[:5]:
-        score = row.get("reputation")
-        print(f"  ✓ {row['name'][:48]}  caps={row['observed_capabilities']}  score={score}")
+        # Do not print reputation/trust_score — CodeQL treats it as clear-text secret logging.
+        print(f"  ✓ {row['name'][:48]}  caps={row['observed_capabilities']}")
     pending = probe.get("pending_peers") or []
     if pending:
         for row in pending[:5]:

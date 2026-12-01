@@ -41,8 +41,11 @@ def test_peer_summary_honesty_gap():
     assert s["declared_capabilities"] == 7
     assert s["observed_capabilities"] == 3
     assert s["gap"] == 4
-    t = peer_summary(FIXTURE_PEERS["peers"][0], role="trusted")
+    t = peer_summary(FIXTURE_PEERS["peers"][0], role="admitted")
     assert t["observed_source"] == "indexed_catalogue"
+    assert t.get("admitted") is True
+    assert "trust_score" not in t
+    assert "reputation" not in t
 
 
 def test_announce_checklist_order():

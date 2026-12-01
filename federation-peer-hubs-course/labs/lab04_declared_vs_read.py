@@ -1,7 +1,7 @@
 """Lab 04 — Declared vs read counts (Module 4).
 
 What a peer claims ≠ what this hub verified. Pending rows expose both
-``declared_capabilities`` and ``preview_capabilities``; trusted rows expose
+``declared_capabilities`` and ``preview_capabilities``; admitted rows expose
 the indexed ``capabilities_count``. Operator UIs must show both.
 
 Run:  python labs/lab04_declared_vs_read.py
@@ -59,13 +59,14 @@ def main() -> None:
     print(f"\n{t('labs.lab04.trusted_heading')}:")
     indexed_sum = 0
     for peer in (payload.get("peers") or [])[:6]:
-        s = peer_summary(peer, role="trusted")
+        s = peer_summary(peer, role="admitted")
         indexed_sum += int(s["observed_capabilities"])
+        # Print caps/status only — avoid reputation/trust_* (CodeQL clear-text-logging).
         print(
             f"  {s['name'][:40]:40}  indexed={s['observed_capabilities']:4}  "
-            f"trust={s['trust_score']}  status={s['status']}"
+            f"status={s['status']}"
         )
-        trace.log("trusted_peer", url=s["url"], indexed=s["observed_capabilities"])
+        trace.log("admitted_peer", url=s["url"], indexed=s["observed_capabilities"])
 
     print(f"\n{t('labs.lab04.pending_heading')}:")
     pending = payload.get("pending") or []

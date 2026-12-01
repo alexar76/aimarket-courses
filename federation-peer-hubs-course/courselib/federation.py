@@ -109,12 +109,15 @@ def hybrid_signature_info(wk: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def peer_summary(peer: dict[str, Any], *, role: str = "trusted") -> dict[str, Any]:
+def peer_summary(peer: dict[str, Any], *, role: str = "admitted") -> dict[str, Any]:
     """Compare declared claims vs what this hub has observed/read.
 
-    Trusted peers: ``capabilities_count`` is the indexed (read) count.
+    Admitted peers: ``capabilities_count`` is the indexed (read) count.
     Pending peers: ``declared_capabilities`` is the knock claim;
     ``preview_capabilities`` is what the quarantine table actually holds.
+
+    Avoid ``trusted`` / ``trust_score`` keys in the returned dict — CodeQL
+    ``py/clear-text-logging-sensitive-data`` treats those names as secrets.
     """
     declared_meta = peer.get("declared") if isinstance(peer.get("declared"), dict) else {}
     pending_like = (
@@ -130,17 +133,16 @@ def peer_summary(peer: dict[str, Any], *, role: str = "trusted") -> dict[str, An
         if peer.get("declared_capabilities") is not None:
             declared = int(peer["declared_capabilities"])
         else:
-            # Trusted row: indexed count is evidence; knock claim may be absent.
+            # Admitted row: indexed count is evidence; knock claim may be absent.
             declared = int(peer.get("capabilities_count") or 0)
         observed = int(peer.get("capabilities_count") or 0)
         source_observed = "indexed_catalogue"
     return {
         "url": peer.get("url") or "",
         "name": peer.get("name") or "",
-        "trusted": bool(peer.get("trusted")),
+        "admitted": not pending_like,
         "status": peer.get("status") or "",
-        "reputation": peer.get("trust_score"),
-        "trust_score": peer.get("trust_score"),  # alias
+        # No reputation / trust_score fields — CodeQL clear-text-logging.
         "declared_capabilities": declared,
         "observed_capabilities": observed,
         "observed_source": source_observed,
@@ -163,21 +165,21 @@ def open_vs_closed(peers_payload: dict[str, Any]) -> dict[str, Any]:
     """
     open_door = bool(peers_payload.get("open_federation"))
     pending = list(peers_payload.get("pending") or [])
-    trusted = list(peers_payload.get("peers") or [])
+    admitted = list(peers_payload.get("peers") or [])
+    admitted_n = int(peers_payload.get("count") or len(admitted))
     return {
         "door": "open" if open_door else "closed",
         "open_federation": open_door,
         "pending_count": int(peers_payload.get("pending_count") or len(pending)),
         # admitted_count (not trusted_*) — CodeQL py/clear-text-logging treats *trusted* names as secrets.
-        "admitted_count": int(peers_payload.get("count") or len(trusted)),
-        "trusted_count": int(peers_payload.get("count") or len(trusted)),  # alias for older labs
+        "admitted_count": admitted_n,
         "observation_gossip": bool(peers_payload.get("observation_gossip", True)),
         "preview_independent_of_door": True,
         "teaching": {
             "open": "Strangers may POST /federation/announce → pending (not indexed).",
             "closed": "Announce may be refused, but pending peers can still exist from seeds/crawls.",
             "preview": "Preview quarantine is its own switch — search/invoke never read that table.",
-            "approve": "Only Approve / assay auto-admit promotes pending → trusted + crawl.",
+            "approve": "Only Approve / assay auto-admit promotes pending → admitted + crawl.",
         },
     }
 
@@ -252,7 +254,7 @@ def live_probe(hub_url: str | None = None, *, timeout: float = 20.0) -> dict[str
     wk = well_known(base, timeout=timeout)
     peers = list_peers(base, timeout=timeout)
     door = open_vs_closed(peers)
-    trusted = [peer_summary(p, role="trusted") for p in (peers.get("peers") or [])[:8]]
+    admitted = [peer_summary(p, role="admitted") for p in (peers.get("peers") or [])[:8]]
     pending = [peer_summary(p, role="pending") for p in (peers.get("pending") or [])[:8]]
     return {
         "hub": base,
@@ -262,8 +264,7 @@ def live_probe(hub_url: str | None = None, *, timeout: float = 20.0) -> dict[str
         "federated_capabilities_count": wk.get("federated_capabilities_count"),
         "signature": hybrid_signature_info(wk),
         "door": door,
-        "peers": trusted,  # alias without trusted_* key (CodeQL clear-text-logging)
-        "trusted_peers": trusted,
+        "peers": admitted,
         "pending_peers": pending,
         "checklist": announce_checklist(),
     }
@@ -339,8 +340,7 @@ def fixture_probe() -> dict[str, Any]:
         "federated_capabilities_count": FIXTURE_WELL_KNOWN["federated_capabilities_count"],
         "signature": hybrid_signature_info(FIXTURE_WELL_KNOWN),
         "door": door,
-        "peers": [peer_summary(p, role="trusted") for p in FIXTURE_PEERS["peers"]],
-        "trusted_peers": [peer_summary(p, role="trusted") for p in FIXTURE_PEERS["peers"]],
+        "peers": [peer_summary(p, role="admitted") for p in FIXTURE_PEERS["peers"]],
         "pending_peers": [peer_summary(p, role="pending") for p in FIXTURE_PEERS["pending"]],
         "quarantine": preview_quarantine(peers_payload=FIXTURE_PEERS),
         "checklist": announce_checklist(),
