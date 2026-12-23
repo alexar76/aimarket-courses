@@ -1,6 +1,6 @@
 # Step-by-step course guide
 
-> Keep the lab proof and deployment evidence separate. The local ECVRF, VDF and lottery exercises require no payment. On the [lottery showcase](https://lottery.modelmarket.dev/), identify the environment and inspect the draw evidence before interpreting it. UNI uses a simulated chain; a Base transaction must be checked on Base. The documented live entry is an unpaid work seat through `enterFromWork`; paid tickets are disabled.
+> Keep the lab proof and deployment evidence separate. The local ECVRF, VDF and lottery exercises require no payment. On the [lottery showcase](https://github.com/alexar76/lottery), identify the environment and inspect the draw evidence before interpreting it. UNI uses a simulated chain; a Base transaction must be checked on Base. The documented live entry is an unpaid work seat through `enterFromWork`; paid tickets are disabled.
 
 > **Audience:** developers who need randomness a lottery player can verify — before wiring `lottery/` on Base.
 > **Languages:** `COURSE_LANG=en|ru|es` · UI strings in `i18n/` · this guide in English.
