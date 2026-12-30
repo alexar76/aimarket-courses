@@ -3,11 +3,11 @@
 <!-- aicom-readme-badges -->
 <p align="center">
   <a href="https://github.com/alexar76/aimarket-courses/actions/workflows/ci.yml"><img src="https://github.com/alexar76/aimarket-courses/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://raw.githubusercontent.com/alexar76/aimarket-courses/refs/heads/main/docs/badges/courses.svg" alt="13 courses" />
-  <img src="https://raw.githubusercontent.com/alexar76/aimarket-courses/refs/heads/main/docs/badges/languages.svg" alt="EN RU ES" />
-  <a href="https://alexar76.github.io/aimarket-courses/"><img src="https://raw.githubusercontent.com/alexar76/aimarket-courses/refs/heads/main/docs/badges/pages.svg" alt="Course portal" /></a>
-  <a href="https://raw.githubusercontent.com/alexar76/aimarket-courses/refs/heads/main/docs/badges/coverage.svg"><img src="https://raw.githubusercontent.com/alexar76/aimarket-courses/refs/heads/main/docs/badges/coverage.svg" alt="Test coverage" /></a>
-  <a href="https://github.com/alexar76/aimarket-courses/blob/main/LICENSE"><img src="https://raw.githubusercontent.com/alexar76/aimarket-courses/refs/heads/main/docs/badges/license.svg" alt="License: MIT" /></a>
+  <img src="docs/badges/courses.svg" alt="13 courses" />
+  <img src="docs/badges/languages.svg" alt="EN RU ES FR ZH" />
+  <a href="https://alexar76.github.io/aimarket-courses/"><img src="docs/badges/pages.svg" alt="Course portal" /></a>
+  <a href="docs/badges/coverage.svg"><img src="docs/badges/coverage.svg" alt="Test coverage" /></a>
+  <a href="LICENSE"><img src="docs/badges/license.svg" alt="License: MIT" /></a>
 </p>
 <!-- /aicom-readme-badges -->
 
